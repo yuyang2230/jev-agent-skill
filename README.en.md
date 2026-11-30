@@ -53,6 +53,17 @@ classify/screen/score/verify tasks — no need to ask for it.
 
 Not for: generating text/code, multi-turn synthesis, one-off trivial calls.
 
+## Security boundary
+
+Jev is a probabilistic aid, **not an authorization, moderation, fraud, or
+compliance control**. Comments, tickets, logs, and web content may contain prompt
+injection, and schema-valid output can still be wrong. Production code must
+validate types, required fields, ranges, and choice allowlists deterministically,
+then fail closed to human review. Sending, deleting, and granting access still
+need independent policy and approval. Request `state` is sent to the configured
+Jev endpoint; do not include secrets or unnecessary sensitive data. See
+[SECURITY.md](SECURITY.md) for boundaries and vulnerability reporting.
+
 ## Pitfalls (hit in real use)
 
 | Symptom | Fix |
